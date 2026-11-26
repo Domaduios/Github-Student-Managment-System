@@ -292,3 +292,9 @@ Special thanks to our instructor, classmates, and families. See [Acknowledgement
 ### Sign In
 ![Sign In](docs/screenshots/01-login.png)
 
+
+## Live Demo
+
+- **Live URL:** https://student-management-system-demo-chi.vercel.app
+- **Demo Credentials:** \dmin\ / \dmin123\ (Admin) or \egistrar\ / \eg123\ (Registrar)
+

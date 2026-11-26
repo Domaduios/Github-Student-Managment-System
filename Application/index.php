@@ -1,5 +1,5 @@
 <?php
-session_start();
+if (function_exists('app_start_session')) { app_start_session(); } else { @session_start(); }
 
 if(!isset($_SESSION['user_id'])) {
     header("Location: login.php");

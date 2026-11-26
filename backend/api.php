@@ -1,12 +1,25 @@
 <?php
-session_start();
 header('Content-Type: application/json');
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
-include 'config.php';
-include 'logger.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/logger.php';
+app_start_session();
 
-$action = isset($_GET['action']) ? $_GET['action'] : (isset($_POST['action']) ? $_POST['action'] : '');
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Authentication required']);
+    exit();
+}
+
+$action = $_GET['action'] ?? $_POST['action'] ?? '';
+$writeActions = ['addStudent', 'deleteStudent', 'addCourse', 'addEnrollment', 'deleteEnrollment', 'removeStudentFromCourse', 'addGrade', 'addAttendance'];
+$userRole = $_SESSION['role'] ?? 'Student';
+if (in_array($action, $writeActions, true) && !in_array($userRole, ['Admin', 'Registrar', 'Teacher', 'Staff'], true)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Insufficient permissions for this action']);
+    exit();
+}
 
 try {
     switch($action) {

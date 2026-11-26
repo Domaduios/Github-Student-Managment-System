@@ -1,4 +1,4 @@
-<?php session_start(); ?>
+<?php if (function_exists('app_start_session')) { app_start_session(); } else { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
