@@ -277,3 +277,18 @@ Special thanks to our instructor, classmates, and families. See [Acknowledgement
 **Domaduios Youssef** 👑 • **Nada Magdy** • **Youssef Adel** • **Salma Ahmed** • **Shahd Mohamed**
 
 </div>
+
+## Screenshots
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/03-dashboard.png)
+
+### Course Enrollments
+![Course Enrollments](docs/screenshots/04-enrollments.png)
+
+### Network Topology (Cisco Packet Tracer 3-Tier Model)
+![Network Topology](docs/screenshots/05-network-topology.png)
+
+### Sign In
+![Sign In](docs/screenshots/01-login.png)
+
